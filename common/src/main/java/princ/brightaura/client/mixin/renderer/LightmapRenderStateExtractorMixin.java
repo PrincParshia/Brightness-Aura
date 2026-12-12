@@ -6,13 +6,19 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightmapRenderStateExtractor;
 import net.minecraft.client.renderer.state.LightmapRenderState;
 import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 import static princ.brightaura.client.Constants.*;
 
 @Mixin(LightmapRenderStateExtractor.class)
 public class LightmapRenderStateExtractorMixin {
+
+    @Shadow
+    @Final
+    private Minecraft minecraft;
 
     @ModifyExpressionValue(
             method = "extract",
@@ -38,7 +44,7 @@ public class LightmapRenderStateExtractorMixin {
             )
     )
     Object modifyGamma(Object original, LightmapRenderState renderState, float partialTicks) {
-        DeltaTracker deltaTracker = Minecraft.getInstance().getDeltaTracker();
+        DeltaTracker deltaTracker = this.minecraft.getDeltaTracker();
         return calcGamma(brightnessState(), config.transition, deltaTracker.getGameTimeDeltaTicks());
     }
 }

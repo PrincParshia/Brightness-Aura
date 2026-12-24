@@ -18,10 +18,10 @@ public class OptionsMixin {
                     target = "(Ljava/lang/String;Lnet/minecraft/client/OptionInstance$TooltipSupplier;Lnet/minecraft/client/OptionInstance$CaptionBasedToString;Lnet/minecraft/client/OptionInstance$ValueSet;Ljava/lang/Object;Lnet/minecraft/client/OptionInstance$ValueUpdateListener;)Lnet/minecraft/client/OptionInstance;"
             )
     )
-    <T> OptionInstance<T> brightnessAura$modifyGammaValueSet(String captionId, OptionInstance.TooltipSupplier<T> tooltip, OptionInstance.CaptionBasedToString<T> toString, OptionInstance.ValueSet<T> values, T initialValue, OptionInstance.ValueUpdateListener<T> onValueUpdate, Operation<OptionInstance<T>> original) {
+    <T> OptionInstance<T> brightnessAura$modifyGammaValueSet(String captionId, OptionInstance.TooltipSupplier<T> tooltip, OptionInstance.CaptionBasedToString<T> toString, OptionInstance.ValueSet<T> values, T initialValue, OptionInstance.ValueUpdateListener<T> onValueUpdate, Operation<OptionInstance<T>> optionInstance) {
         if (captionId.equals("options.gamma")) {
             values = (OptionInstance.ValueSet<T>) OptionInstanceImpl.UnitDouble.INSTANCE;
         }
-        return new OptionInstance<>(captionId, tooltip, toString, values, initialValue, onValueUpdate);
+        return optionInstance.call(captionId, tooltip, toString, values, initialValue, onValueUpdate);
     }
 }

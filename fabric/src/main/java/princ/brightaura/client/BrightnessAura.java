@@ -15,8 +15,8 @@ public class BrightnessAura implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMappingImpl.registerAll();
-        config.init(FabricLoader.getInstance().getConfigDir());
-        this.registerCommands(config);
+        config().init(FabricLoader.getInstance().getConfigDir());
+        this.registerCommands(config());
     }
 
     public void registerCommands(Config config) {

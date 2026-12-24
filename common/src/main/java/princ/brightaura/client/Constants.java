@@ -13,8 +13,12 @@ public class Constants {
     public static final String NAMESPACE = "brightness_aura";
     public static final String NAME = "Brightness Aura";
     public static final Logger LOG = LoggerFactory.getLogger(NAME);
-    public static final Config config = new Config();
-    private static final BrightnessState BRIGHTNESS_STATE = new BrightnessState();
+    static final Config config = new Config();
+    static final BrightnessState BRIGHTNESS_STATE = new BrightnessState();
+
+    public static Config config() {
+        return config;
+    }
 
     public static Identifier withDefaultNamespace(final String string) {
         return Identifier.fromNamespaceAndPath(NAMESPACE, string);

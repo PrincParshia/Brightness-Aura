@@ -19,7 +19,7 @@ public class BrightnessAura {
 
     public BrightnessAura(IEventBus eventBus) {
         NeoForge.EVENT_BUS.addListener(BrightnessAura::onClientTick);
-        config.init(FMLPaths.CONFIGDIR.get());
+        config().init(FMLPaths.CONFIGDIR.get());
         NeoForge.EVENT_BUS.addListener(BrightnessAura::onRegisterCommands);
     }
 
@@ -34,8 +34,8 @@ public class BrightnessAura {
                         .then(Commands.literal("transition")
                                 .then(Commands.argument("value", BoolArgumentType.bool())
                                         .executes(context -> {
-                                            config.transition = BoolArgumentType.getBool(context, "value");
-                                            config.save();
+                                            config().transition = BoolArgumentType.getBool(context, "value");
+                                            config().save();
                                             return 1;
                                         })
                                 )
@@ -43,8 +43,8 @@ public class BrightnessAura {
                         .then(Commands.literal("transition_duration")
                                 .then(Commands.argument("value", IntegerArgumentType.integer(1))
                                         .executes(context -> {
-                                            config.transitionDuration = IntegerArgumentType.getInteger(context, "value");
-                                            config.save();
+                                            config().transitionDuration = IntegerArgumentType.getInteger(context, "value");
+                                            config().save();
                                             return 1;
                                         })
                                 )

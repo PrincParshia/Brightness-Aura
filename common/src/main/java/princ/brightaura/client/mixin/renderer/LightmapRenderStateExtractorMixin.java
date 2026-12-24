@@ -28,11 +28,11 @@ public class LightmapRenderStateExtractorMixin {
                     opcode = Opcodes.GETFIELD
             )
     )
-    boolean modifyNeedsUpdate(boolean original) {
+    boolean brightnessAura$modifyNeedsUpdate(boolean needsUpdate) {
         if (brightnessState().execTransition) {
             return true;
         }
-        return original;
+        return needsUpdate;
     }
 
     @ModifyExpressionValue(
@@ -43,8 +43,8 @@ public class LightmapRenderStateExtractorMixin {
                     ordinal = 1
             )
     )
-    Object modifyGamma(Object original, LightmapRenderState renderState, float partialTicks) {
+    Object brightnessAura$modifyGamma(Object gamma, LightmapRenderState renderState, float partialTicks) {
         DeltaTracker deltaTracker = this.minecraft.getDeltaTracker();
-        return calcGamma(brightnessState(), config.transition, deltaTracker.getGameTimeDeltaTicks());
+        return calcGamma(brightnessState(), config().transition, deltaTracker.getGameTimeDeltaTicks());
     }
 }

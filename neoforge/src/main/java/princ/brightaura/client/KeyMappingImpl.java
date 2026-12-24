@@ -23,7 +23,7 @@ public class KeyMappingImpl {
 
     public static void listenClicks(ClientTickEvent.Post event) {
         if (key.get().consumeClick()) {
-            toggle(brightnessState(), 15.0, 1.0, config.transition, config.transitionDuration);
+            toggle(brightnessState(), brightnessState().MAX, brightnessState().MIN, config().transition, config().transitionDuration);
         }
     }
 }

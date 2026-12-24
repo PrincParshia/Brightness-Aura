@@ -15,7 +15,7 @@ public class KeyMappingImpl {
         KeyMappingHelper.registerKeyMapping(key);
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             if (key.consumeClick()) {
-                toggle(brightnessState(), 15.0, 1.0, config.transition, config.transitionDuration);
+                toggle(brightnessState(), brightnessState().MAX, brightnessState().MIN, config().transition, config().transitionDuration);
             }
         });
     }
